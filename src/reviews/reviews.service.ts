@@ -5,10 +5,6 @@ import { DataSource } from 'typeorm';
 export class ReviewsService {
   constructor(private dataSource: DataSource) {}
 
-  /**
-   * 🔥 QUERY 1: INNER JOIN
-   * Get all reviews with user names and book titles
-   */
   async getReviewsWithUsersAndBooks() {
     return this.dataSource
       .createQueryBuilder()
@@ -24,11 +20,6 @@ export class ReviewsService {
       .getRawMany();
   }
 
-  /**
-   * 🔥 QUERY 2: LEFT JOIN + AGGREGATION
-   * Get all books including those WITHOUT reviews
-   * and count number of reviews per book
-   */
   async getBooksWithReviewCount() {
     return this.dataSource
       .createQueryBuilder()
